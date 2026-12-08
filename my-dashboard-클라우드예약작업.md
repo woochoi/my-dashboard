@@ -5,7 +5,7 @@
 
 - 확인 기준일: 2026-12-08
 - 출처: [예약 작업](https://code.claude.com/docs/en/routines.md) · [클라우드 환경](https://code.claude.com/docs/en/cloud-environments.md) · [웹의 Claude Code](https://code.claude.com/docs/en/claude-code-on-the-web.md)
-- 현재 상태: 클라우드 예약 작업 0개, 이 Mac의 예약 작업 0개, 대시보드 아티팩트 없음, 이 폴더는 git 저장소 아님
+- 현재 상태: 클라우드 예약 작업 0개, 이 Mac의 예약 작업 0개, 대시보드 아티팩트 없음, GitHub 저장소 [woochoi/my-dashboard](https://github.com/woochoi/my-dashboard) (공개, `main`) 2026-12-08 push 완료
 - Mac 수동 실행: 2026-12-08에 실제 데이터로 1회 완료(`collect` 약 30분, 결과 `out/` + `out/dashboard.html`). 아래 수치 중 "실측"은 이 실행 기준
 
 ## 1. 한눈에 보는 차이
@@ -23,12 +23,13 @@
 
 ## 2. 바꿔야 할 것
 
-### ① 프로젝트를 GitHub 저장소로 올리기 (필수)
+### ① 프로젝트를 GitHub 저장소로 올리기 (필수) — 2026-12-08 완료
 클라우드 실행은 GitHub 저장소만 가져옵니다. 로컬 폴더나 push하지 않은 변경은 보이지 않습니다.
 
-- `my-dashboard`를 **비공개(private)** 저장소로 만들고 push합니다.
-- `.gitignore`에 `out/`, `prev_history.json`, `.DS_Store`를 넣습니다. 결과물은 아래 ④의 상태 브랜치에만 둡니다.
-- `my_stack.json`(교체 후보 기능)을 쓰려면 저장소에 커밋해야 클라우드에서 읽을 수 있습니다. 스킬·MCP 이름만 들어 있으니 비공개 저장소면 괜찮습니다.
+- `my-dashboard`를 **공개(public)** 저장소 [woochoi/my-dashboard](https://github.com/woochoi/my-dashboard)로 만들고 `main`에 push했습니다. 과제 제출용으로 공개를 골랐습니다.
+- `.gitignore`에 `out/`, `prev_history.json`, `.DS_Store`, `__pycache__/`, `my_stack.json`, `.claude/settings.local.json`을 넣었습니다. 결과물은 아래 ④의 상태 브랜치에만 둡니다.
+- **공개 저장소라서 상태 브랜치 `claude/radar-state`에 올리는 결과(`state/*.json`, `dashboard.html`)도 누구나 볼 수 있습니다.** 수집 대상은 공개 레포 정보뿐이지만, 감추고 싶으면 저장소를 비공개로 바꾸고 나서 전환합니다.
+- `my_stack.json`(교체 후보 기능)은 지금 `.gitignore`로 빠져 있습니다. 클라우드에서 쓰려면 `.gitignore`에서 지우고 커밋해야 하며, 그러면 내 스킬·MCP 이름이 공개됩니다.
 - 복사본 `my-dashboard-no-guide`는 과제 비교 시험용이므로 올리지 않습니다.
 - Claude GitHub 연결이 72시간 넘게 끊기면 예약 작업이 꺼집니다.
 
@@ -100,7 +101,7 @@ VM은 매번 새로 만들어지고 실행 사이에 남는 저장 공간이 없
 | `rules/dashboard.md` 보고 3줄째 | 지금은 `대시보드: out/dashboard.html` → 아티팩트 링크 (아티팩트를 안 쓰면 상태 브랜치 링크) |
 | `README.md` "함께 돌아가는 것 › 수집 실행" 줄 | 지금은 "수동 실행, 예약 작업·대시보드 업로드 없음" → 클라우드 전환 후 "매일 07:17 클라우드 예약 작업 + 상태 브랜치 + 대시보드 아티팩트" |
 | `my-dashboard-실행방법.md` | 그대로 둠 (로컬 수동 실행용). 맨 위의 "클라우드는 이 문서 참고" 한 줄은 2026-12-08에 추가함 |
-| `.gitignore` (새 파일) | `out/`, `prev_history.json`, `.DS_Store` |
+| `.gitignore` | 2026-12-08 저장소를 만들 때 추가함 (`out/`, `prev_history.json`, `.DS_Store`, `__pycache__/`, `my_stack.json`, `.claude/settings.local.json`) |
 | `scripts/oss_radar.py` | **변경 없음.** 표준 라이브러리만 쓰고, `RADAR_GITHUB_TOKEN`·PATH의 `skillspector`를 그대로 씀 |
 | `scripts/oss_radar_html.py` | **변경 없음.** 표준 라이브러리만 씀. 프롬프트에 HTML 생성 단계만 추가 (3장 6단계) |
 
@@ -131,7 +132,7 @@ my-dashboard 저장소에서 오픈소스 레이더를 오늘 데이터로 갱�
 
 ## 4. 전환 순서
 
-1. **GitHub 접근 시험 (먼저, 이슈 CLOUD-1·2):** 저장소 push → 환경 만들기 → 예약 작업을 만들되 일정은 끄고 "지금 실행"으로 `collect --max-eval 3 --review-n 1`만 돌려 봅니다. 검색 결과 풀 개수, 클론 성공, 스캔 결과가 나오는지 확인합니다. 막히면 2장 ③의 B안으로 갑니다.
+1. **GitHub 접근 시험 (먼저, 이슈 CLOUD-1·2):** 환경 만들기 (저장소 push는 2026-12-08 완료) → 예약 작업을 만들되 일정은 끄고 "지금 실행"으로 `collect --max-eval 3 --review-n 1`만 돌려 봅니다. 검색 결과 풀 개수, 클론 성공, 스캔 결과가 나오는지 확인합니다. 막히면 2장 ③의 B안으로 갑니다.
 2. **상태 브랜치·실행 시간 시험 (이슈 CLOUD-3):** 같은 방식으로 1~6단계(HTML 생성 포함) 전체를 한 번 돌려 `claude/radar-state`에 결과가 커밋되는지 봅니다. 다음 날 한 번 더 돌려 `이력 끊김` 없이 별 증가량이 나오는지 봅니다.
 3. **아티팩트 연결 (이슈 CLOUD-4):** 대시보드를 만들고 7단계를 켭니다. 실행이 확인을 기다리며 멈추지 않는지 봅니다.
 4. **일정 켜기:** 매일 07:17 KST로 켜고, 며칠간 예약 작업의 History에서 실행 기록을 확인합니다.
