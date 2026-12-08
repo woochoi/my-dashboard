@@ -1,0 +1,7 @@
+out/
+prev_history.json
+.DS_Store
+__pycache__/
+*.pyc
+my_stack.json
+.claude/settings.local.json

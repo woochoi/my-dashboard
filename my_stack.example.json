@@ -1,0 +1,4 @@
+[
+  {"name": "예: code-review 스킬", "kind": "Skill", "keywords": ["code review", "pr review"]},
+  {"name": "예: github MCP", "kind": "MCP", "keywords": ["github mcp", "pull request"]}
+]
